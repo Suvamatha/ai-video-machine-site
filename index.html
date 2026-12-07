@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Video Machine — Personal Educational Short-Video Tool</title>
+    <meta
+      name="description"
+      content="AI Video Machine is a personal AI-powered educational short-video creation tool that generates scripts, narration, subtitles, and vertical videos, with optional YouTube publishing."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-bar">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </span>
+          <span>AI Video Machine</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          Menu
+        </button>
+
+        <nav aria-label="Primary">
+          <ul class="nav-links" id="primary-nav">
+            <li><a href="/" aria-current="page">Home</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <span class="eyebrow">Personal Educational Video Automation</span>
+          <h1>Create Educational Short Videos Locally, Publish on Your Terms</h1>
+          <p class="hero-lead">
+            AI Video Machine is a personal AI-powered educational short-video
+            creation tool. It generates concise science and technology scripts,
+            synthesizes voice narration, builds readable subtitles, renders
+            vertical (9:16) videos locally, and optionally publishes them to
+            your authorized YouTube channel.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#how-it-works">How It Works</a>
+            <a class="btn btn-secondary" href="/privacy">Read Privacy Policy</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <h2 class="section-title">End-to-End Local Video Pipeline</h2>
+          <p class="section-subtitle">
+            Every stage runs on your own machine—from topic selection and
+            script drafting to audio synthesis, subtitle generation, and MP4
+            rendering.
+          </p>
+
+          <div class="grid">
+            <article class="card">
+              <span class="step-badge">01 · Script</span>
+              <h3>Educational Script Generation</h3>
+              <p>
+                Selects an original science or technology topic and produces a
+                short, fact-focused narration script along with companion
+                title, description, and hashtag metadata.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="step-badge">02 · Voice</span>
+              <h3>Local Voice Narration</h3>
+              <p>
+                Converts the script into natural-sounding speech using local
+                Piper TTS voice synthesis and validates audio quality before
+                rendering.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="step-badge">03 · Subtitles &amp; Video</span>
+              <h3>Subtitles &amp; Vertical Rendering</h3>
+              <p>
+                Pairs the narration with clips fetched from the NASA Images
+                and Video Library, generates timed ASS subtitles, mixes
+                background audio, and renders a vertical 9:16 MP4 via FFmpeg.
+                Individual NASA assets may carry third-party credits or usage
+                restrictions, so users should review asset details before
+                publishing.
+              </p>
+            </article>
+
+            <article class="card">
+              <span class="step-badge">04 · Optional Publish</span>
+              <h3>Authorized YouTube Upload</h3>
+              <p>
+                When enabled by the user, uploads the completed MP4 video and
+                its metadata to the user's YouTube channel as private, unlisted,
+                or public via the YouTube Data API v3.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">YouTube Account Access &amp; Data Handling</h2>
+          <p class="section-subtitle">
+            Designed as a single-user local utility with minimal permissions and
+            transparent local credential storage.
+          </p>
+
+          <div class="callout">
+            <h3>Upload-Only OAuth Scope</h3>
+            <p>
+              YouTube account access via Google OAuth 2.0 is used strictly for
+              uploading videos and associated video metadata that you authorize.
+              The application requests only the
+              <code>https://www.googleapis.com/auth/youtube.upload</code> scope.
+            </p>
+            <p>
+              Authentication tokens are stored locally on your machine and are
+              never collected, sold, or shared with third parties. You can
+              review our full <a href="/privacy">Privacy Policy</a> and
+              <a href="/terms">Terms of Service</a> for details on token
+              handling and revoking access.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p style="margin: 0">
+          AI Video Machine &mdash; Personal Educational Video Tool
+          (&copy; <span id="year">2026</span> [Your Name / Project Maintainer])
+        </p>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

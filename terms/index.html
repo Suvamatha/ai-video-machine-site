@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terms of Service — AI Video Machine</title>
+    <meta
+      name="description"
+      content="Terms of Service for AI Video Machine, a personal AI-powered educational short-video creation tool with optional YouTube publishing."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-bar">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </span>
+          <span>AI Video Machine</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          Menu
+        </button>
+
+        <nav aria-label="Primary">
+          <ul class="nav-links" id="primary-nav">
+            <li><a href="/">Home</a></li>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms" aria-current="page">Terms of Service</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="doc-header">
+        <div class="container">
+          <h1>Terms of Service</h1>
+          <p class="doc-meta">
+            Last updated: December 7, 2026 &middot; Operator: [Your Name / Project Maintainer]
+          </p>
+        </div>
+      </section>
+
+      <section class="container doc-content">
+        <h2>1. Acceptance of Terms</h2>
+        <p>
+          By using AI Video Machine or connecting it to a YouTube account for
+          video uploads, you agree to these Terms of Service. If you do not
+          agree, do not use the software or authorize YouTube account access.
+        </p>
+
+        <h2>2. Description of the Tool</h2>
+        <p>
+          AI Video Machine is a personal educational short-video creation tool
+          that runs locally on your machine to generate scripts, voice
+          narration, subtitles, and rendered vertical videos, with optional
+          uploading to YouTube via the YouTube Data API v3.
+        </p>
+
+        <h2>3. YouTube &amp; Third-Party Services</h2>
+        <p>
+          Optional YouTube publishing relies on Google OAuth 2.0 and the YouTube
+          Data API v3. By using the upload feature, you also agree to comply
+          with the
+          <a
+            href="https://www.youtube.com/t/terms"
+            target="_blank"
+            rel="noopener noreferrer"
+            >YouTube Terms of Service</a
+          >
+          and
+          <a
+            href="https://policies.google.com/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Google Privacy Policy</a
+          >.
+        </p>
+        <ul>
+          <li>
+            You are solely responsible for the content, accuracy, copyright
+            compliance, and metadata of any video you generate or upload to
+            YouTube, and for ensuring your content complies with YouTube
+            policies.
+          </li>
+          <li>
+            <strong>Privacy Defaults:</strong> Manual uploads via the CLI
+            default to <code>private</code> unless you specify
+            <code>unlisted</code> or <code>public</code>. When the optional
+            automated daily scheduler is used, successfully validated videos
+            are uploaded as <code>public</code> unless uploads are skipped (for
+            example, with <code>--skip-upload</code>).
+          </li>
+          <li>
+            <strong>Audience Setting:</strong> Videos uploaded by the tool set
+            <code>selfDeclaredMadeForKids</code> to <code>false</code> by
+            default. You are responsible for reviewing your videos and
+            selecting appropriate audience settings in YouTube Studio if any
+            content is made for kids.
+          </li>
+          <li>
+            <strong>NASA Media Assets:</strong> Video clips fetched from the
+            NASA Images and Video Library may carry third-party credits or
+            usage restrictions. You are responsible for reviewing the relevant
+            asset details and complying with any applicable usage terms before
+            publishing.
+          </li>
+          <li>
+            You are responsible for safeguarding your local OAuth client
+            credentials and tokens stored on your machine.
+          </li>
+        </ul>
+
+        <h2>4. Acceptable Use</h2>
+        <p>
+          You agree to use AI Video Machine only for lawful purposes and in
+          compliance with applicable platform policies, copyright laws, and API
+          quota limits.
+        </p>
+
+        <h2>5. Disclaimer of Warranties</h2>
+        <p>
+          AI Video Machine is provided on an &ldquo;as is&rdquo; and &ldquo;as
+          available&rdquo; basis without warranties of any kind, whether express
+          or implied, including fitness for a particular purpose, uninterrupted
+          operation, or error-free output.
+        </p>
+
+        <h2>6. Limitation of Liability</h2>
+        <p>
+          To the fullest extent permitted by applicable law, [Your Name /
+          Project Maintainer] shall not be liable for any indirect, incidental,
+          special, or consequential damages, or for any loss of data, account
+          access, or content resulting from your use of the tool or third-party
+          APIs.
+        </p>
+
+        <h2>7. Changes to These Terms</h2>
+        <p>
+          These Terms of Service may be updated from time to time. Continued use
+          of the tool after updates are posted constitutes acceptance of the
+          revised terms.
+        </p>
+
+        <h2>8. Contact Information</h2>
+        <p>
+          Questions regarding these Terms of Service may be sent to:
+        </p>
+        <ul>
+          <li><strong>Maintainer:</strong> [Your Name / Project Maintainer]</li>
+          <li>
+            <strong>Email:</strong>
+            <a href="mailto:contact@example.com">[contact@example.com]</a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p style="margin: 0">
+          AI Video Machine &mdash; Personal Educational Video Tool
+          (&copy; 2026 [Your Name / Project Maintainer])
+        </p>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

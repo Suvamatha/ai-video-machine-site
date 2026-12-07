@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — AI Video Machine</title>
+    <meta
+      name="description"
+      content="Privacy Policy for AI Video Machine covering Google OAuth, YouTube Data API usage, local token storage, data handling, and revoking access."
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-bar">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </span>
+          <span>AI Video Machine</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          Menu
+        </button>
+
+        <nav aria-label="Primary">
+          <ul class="nav-links" id="primary-nav">
+            <li><a href="/">Home</a></li>
+            <li><a href="/privacy" aria-current="page">Privacy Policy</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="doc-header">
+        <div class="container">
+          <h1>Privacy Policy</h1>
+          <p class="doc-meta">
+            Last updated: December 7, 2026 &middot; Operator: [Your Name / Project Maintainer]
+          </p>
+        </div>
+      </section>
+
+      <section class="container doc-content">
+        <h2>1. Overview</h2>
+        <p>
+          AI Video Machine is a personal, locally operated educational
+          short-video creation tool. It generates scripts, voice narration,
+          subtitles, and vertical MP4 videos on the user's own computer, with
+          optional publishing to YouTube when explicitly configured and
+          authorized by the user.
+        </p>
+
+        <h2>2. Google OAuth &amp; YouTube Data API Usage</h2>
+        <p>
+          When you choose to enable YouTube publishing, AI Video Machine uses
+          Google OAuth 2.0 and the YouTube Data API v3 to upload videos you
+          created locally to your authorized YouTube channel.
+        </p>
+        <ul>
+          <li>
+            <strong>Requested Scope:</strong> The application requests only the
+            <code>https://www.googleapis.com/auth/youtube.upload</code> scope.
+          </li>
+          <li>
+            <strong>Purpose of Access:</strong> YouTube account access is used
+            solely to upload your authorized MP4 video files and their
+            companion metadata: video title, description, category ID
+            (defaulting to Science &amp; Technology), optional tags, privacy
+            status (<code>private</code>, <code>unlisted</code>, or
+            <code>public</code>), and <code>selfDeclaredMadeForKids</code> set
+            to <code>false</code>. During initial browser authorization, a
+            temporary local HTTP server on <code>localhost</code> receives the
+            OAuth redirect.
+          </li>
+          <li>
+            <strong>API Services Compliance:</strong> Use of information
+            received from Google APIs adheres to the
+            <a
+              href="https://developers.google.com/terms/api-services-user-data-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Google API Services User Data Policy</a
+            >, including the Limited Use requirements.
+          </li>
+        </ul>
+
+        <h2>3. Stored Authentication Tokens &amp; Local Files</h2>
+        <p>
+          AI Video Machine stores credentials, generated media, and operational
+          state locally on your machine rather than on a remote server operated
+          by the project:
+        </p>
+        <ul>
+          <li>
+            <code>credentials/client_secret.json</code> (or a custom path
+            configured via <code>YOUTUBE_CLIENT_SECRETS_FILE</code>) stores
+            your Google Cloud OAuth desktop client configuration.
+          </li>
+          <li>
+            <code>credentials/youtube_token.json</code> (or a custom path
+            configured via <code>YOUTUBE_TOKEN_FILE</code>) stores your OAuth
+            2.0 access token, refresh token, client credentials, token URI, and
+            granted scope locally so the tool can refresh expired tokens and
+            upload videos without re-prompting on every run. On POSIX systems
+            where supported, the file is saved with owner-only permissions
+            (<code>0600</code>); non-POSIX filesystems may not enforce
+            <code>chmod</code> permissions.
+          </li>
+          <li>
+            <strong>Generated Content &amp; Temporary Artifacts:</strong>
+            Scripts, synthesized voice audio, ASS subtitles, downloaded NASA
+            video clips, and <code>footage_metadata.json</code> are stored in
+            <code>temp/</code>, while final rendered MP4 videos and companion
+            metadata JSON files are saved in <code>output/videos/</code>.
+          </li>
+          <li>
+            <strong>Manifests, Scheduler State &amp; Logs:</strong> Pipeline
+            run manifests (<code>output/runs/&lt;run_id&gt;_manifest.json</code>),
+            scheduler state and YouTube upload history including video IDs and
+            URLs (<code>data/scheduler_state.json</code>), and execution logs
+            (<code>logs/</code>, plus <code>systemd</code> user journal logs
+            if the timer is enabled) are stored locally.
+          </li>
+        </ul>
+
+        <h2>4. Data Handling &amp; External Requests</h2>
+        <p>
+          AI Video Machine does not operate a centralized backend, telemetry
+          service, or analytics server, and does not sell or rent personal data.
+          When you run the pipeline or upload feature, data is transmitted only
+          as follows:
+        </p>
+        <ul>
+          <li>
+            <strong>Google / YouTube:</strong> When uploading a video or
+            authorizing/refreshing OAuth credentials, your video file, upload
+            metadata, and OAuth tokens/authorization codes are transmitted
+            directly from your machine to Google/YouTube over HTTPS via Google
+            OAuth 2.0 and the official YouTube Data API v3.
+          </li>
+          <li>
+            <strong>NASA Images and Video Library:</strong> To retrieve video
+            clips, the pipeline sends topic search queries and asset requests
+            over HTTPS to <code>images-api.nasa.gov</code>. No personal data or
+            Google account credentials are sent to NASA.
+          </li>
+          <li>
+            <strong>Local Processing:</strong> Script generation (via a local
+            Ollama instance or built-in fallback templates), voice synthesis
+            (Piper TTS), and video rendering (FFmpeg) run locally on your
+            machine.
+          </li>
+          <li>
+            <strong>Website:</strong> This static website does not use tracking
+            cookies, advertising networks, or third-party analytics scripts.
+          </li>
+        </ul>
+
+        <h2>5. Revoking Access &amp; Deleting Local Data</h2>
+        <p>
+          You can revoke AI Video Machine's access to your YouTube account at
+          any time:
+        </p>
+        <ul>
+          <li>
+            Visit your
+            <a
+              href="https://myaccount.google.com/permissions"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Google Account Permissions</a
+            >
+            page, locate the app name you configured in Google Cloud Console,
+            and select <strong>Remove Access</strong>.
+          </li>
+          <li>
+            Delete the local token file
+            (<code>credentials/youtube_token.json</code>, or the path set in
+            <code>YOUTUBE_TOKEN_FILE</code>) from your machine.
+          </li>
+          <li>
+            <strong>Scope of Removal:</strong> Revoking OAuth access or
+            deleting your local token prevents future authorized uploads, but
+            does <strong>not</strong> delete videos already uploaded to your
+            YouTube channel (which must be managed or deleted in YouTube
+            Studio) and does <strong>not</strong> automatically delete local
+            project files in <code>output/</code>, <code>data/</code>,
+            <code>temp/</code>, or <code>logs/</code>, which you can remove
+            from your machine at any time.
+          </li>
+        </ul>
+
+        <h2>6. Changes to This Policy</h2>
+        <p>
+          If the tool's data handling or API usage changes, this Privacy Policy
+          will be updated with a revised effective date.
+        </p>
+
+        <h2>7. Contact Information</h2>
+        <p>
+          If you have questions about this Privacy Policy or how AI Video
+          Machine handles YouTube OAuth credentials, please contact:
+        </p>
+        <ul>
+          <li><strong>Maintainer:</strong> [Your Name / Project Maintainer]</li>
+          <li>
+            <strong>Email:</strong>
+            <a href="mailto:contact@example.com">[contact@example.com]</a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p style="margin: 0">
+          AI Video Machine &mdash; Personal Educational Video Tool
+          (&copy; 2026 [Your Name / Project Maintainer])
+        </p>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Service</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>
